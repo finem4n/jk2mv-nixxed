@@ -1,0 +1,61 @@
+# inspired by nix's openjk/package.nix
+
+{
+  lib,
+  stdenv,
+  fetchFromGitHub,
+  cmake,
+  libjpeg,
+  libpng,
+  zlib,
+  minizip,
+  openal-soft,
+  libGL,
+  SDL2,
+  unstableGitUpdater,
+}:
+
+stdenv.mkDerivation {
+  pname = "jk2mv";
+  version = "unstable-2026-08-29";
+
+  src = fetchFromGitHub {
+    owner = "mvdevs";
+    repo = "jk2mv";
+    rev = "7d601454c3db68492289d4d4e3dc30bff39e4246";
+    hash = lib.fakeHash;
+    
+    fetchSubmodules = true;
+  };
+
+  nativeBuildInputs = [
+    cmake
+  ];
+
+  buildInputs = [
+    libjpeg
+    libpng
+    zlib
+    minizip
+    openal-soft
+    SDL2
+  ];
+
+  cmakeFlags = [
+    "-DBuildPortableVersion=ON"
+    "-DBuildMVMP=ON"
+    "-DBuildMVDED=ON"
+    "-DBuildMVSDK=ON"
+    "-DCMAKE_BUILD_TYPE=Release"
+  ];
+
+  passthru.updateScript = unstableGitUpdater { };
+
+  meta = {
+    description = "JK2MV - improved, modernized JK2 client and server";
+    homepage = "https://jk2mv.org";
+    license = lib.licenses.gpl2Only;
+    platforms = lib.platforms.linux;
+    maintainers = with lib.maintainers; [ fineman ];
+  };
+}
