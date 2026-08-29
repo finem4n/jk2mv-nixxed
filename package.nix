@@ -7,11 +7,15 @@
   cmake,
   libjpeg,
   libpng,
+  libx11,
   zlib,
   minizip,
   openal-soft,
+  git,
   libGL,
   SDL2,
+  libglvnd,
+  pkg-config,
   unstableGitUpdater,
 }:
 
@@ -30,6 +34,8 @@ stdenv.mkDerivation {
 
   nativeBuildInputs = [
     cmake
+    pkg-config
+    git
   ];
 
   buildInputs = [
@@ -38,11 +44,14 @@ stdenv.mkDerivation {
     zlib
     minizip
     openal-soft
+    git
     SDL2
+    libx11
+    libglvnd
   ];
 
   cmakeFlags = [
-    "-DBuildPortableVersion=ON"
+    "-DBuildPortableVersion=OFF"
     "-DBuildMVMP=ON"
     "-DBuildMVDED=ON"
     "-DBuildMVSDK=ON"
