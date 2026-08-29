@@ -1,4 +1,7 @@
 # inspired by nix's openjk/package.nix
+# https://github.com/NixOS/nixpkgs/blob/nixos-26.05/pkgs/by-name/op/openjk/package.nix#L158
+
+# TODO add .desktop file
 
 {
   lib,
