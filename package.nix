@@ -65,6 +65,6 @@ stdenv.mkDerivation {
     homepage = "https://jk2mv.org";
     license = lib.licenses.gpl2Only;
     platforms = lib.platforms.linux;
-    maintainers = with lib.maintainers; [ fineman ];
+    maintainers = with lib.maintainers; [ finem4n ];
   };
 }
