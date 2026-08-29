@@ -23,7 +23,7 @@ stdenv.mkDerivation {
     owner = "mvdevs";
     repo = "jk2mv";
     rev = "7d601454c3db68492289d4d4e3dc30bff39e4246";
-    hash = lib.fakeHash;
+    hash = "sha256-tg9/WAjJxpn3OyfMr+n22G46hAjb4Due8/T2ENXiZb0=";
     
     fetchSubmodules = true;
   };
